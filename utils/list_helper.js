@@ -1,3 +1,5 @@
+var _ = require("lodash");
+
 const dummy = (blogs) => {
   return 1;
 };
@@ -16,8 +18,24 @@ const favoriteBlog = (blogs) => {
   );
 };
 
+const mostBlogs = (blogs) => {
+  if (blogs.length === 0) {
+    return null;
+  }
+
+  const groupedBlogs = _.groupBy(blogs, "author");
+
+  const authorWithMostBlogs = _.map(groupedBlogs, (blogs, author) => ({
+    author,
+    blogs: blogs.length,
+  }));
+
+  return _.maxBy(authorWithMostBlogs, "blogs");
+};
+
 module.exports = {
   dummy,
   totalLikes,
   favoriteBlog,
+  mostBlogs,
 };
