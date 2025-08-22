@@ -1,5 +1,38 @@
 const listHelper = require("../utils/list_helper");
 
+const blogs = [
+  {
+    title: "React patterns",
+    author: "Michael Chan",
+    likes: 7,
+  },
+  {
+    title: "Go To Statement Considered Harmful",
+    author: "Edsger W. Dijkstra",
+    likes: 5,
+  },
+  {
+    title: "Canonical string reduction",
+    author: "Edsger W. Dijkstra",
+    likes: 12,
+  },
+  {
+    title: "First class tests",
+    author: "Robert C. Martin",
+    likes: 10,
+  },
+  {
+    title: "TDD harms architecture",
+    author: "Robert C. Martin",
+    likes: 0,
+  },
+  {
+    title: "Type wars",
+    author: "Robert C. Martin",
+    likes: 2,
+  },
+];
+
 test("dummy returns one", () => {
   const blogs = [];
   const result = listHelper.dummy(blogs);
@@ -25,24 +58,6 @@ describe("total likes", () => {
 });
 
 describe("favorite blog", () => {
-  const blogs = [
-    {
-      title: "React patterns",
-      author: "Michael Chan",
-      likes: 7,
-    },
-    {
-      title: "Go To Statement Considered Harmful",
-      author: "Edsger W. Dijkstra",
-      likes: 5,
-    },
-    {
-      title: "Canonical string reduction",
-      author: "Edsger W. Dijkstra",
-      likes: 12,
-    },
-  ];
-
   test("blog with most likes", () => {
     const result = listHelper.favoriteBlog(blogs);
     expect(result).toEqual({
@@ -54,44 +69,21 @@ describe("favorite blog", () => {
 });
 
 describe("most blogs", () => {
-  const blogs = [
-    {
-      title: "React patterns",
-      author: "Michael Chan",
-      likes: 7,
-    },
-    {
-      title: "Go To Statement Considered Harmful",
-      author: "Edsger W. Dijkstra",
-      likes: 5,
-    },
-    {
-      title: "Canonical string reduction",
-      author: "Edsger W. Dijkstra",
-      likes: 12,
-    },
-    {
-      title: "First class tests",
-      author: "Robert C. Martin",
-      likes: 10,
-    },
-    {
-      title: "TDD harms architecture",
-      author: "Robert C. Martin",
-      likes: 0,
-    },
-    {
-      title: "Type wars",
-      author: "Robert C. Martin",
-      likes: 2,
-    },
-  ];
-
   test("author with most blogs", () => {
     const result = listHelper.mostBlogs(blogs);
     expect(result).toEqual({
       author: "Robert C. Martin",
       blogs: 3,
+    });
+  });
+});
+
+describe("most likes", () => {
+  test("author with most likes", () => {
+    const result = listHelper.mostLikes(blogs);
+    expect(result).toEqual({
+      author: "Edsger W. Dijkstra",
+      likes: 17,
     });
   });
 });

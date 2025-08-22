@@ -33,9 +33,25 @@ const mostBlogs = (blogs) => {
   return _.maxBy(authorWithMostBlogs, "blogs");
 };
 
+const mostLikes = (blogs) => {
+  if (blogs.length === 0) {
+    return null;
+  }
+
+  const groupedBlogs = _.groupBy(blogs, "author");
+
+  const authorWithMostLikes = _.map(groupedBlogs, (blogs, author) => ({
+    author,
+    likes: _.sumBy(blogs, "likes"),
+  }));
+
+  return _.maxBy(authorWithMostLikes, "likes");
+};
+
 module.exports = {
   dummy,
   totalLikes,
   favoriteBlog,
   mostBlogs,
+  mostLikes,
 };
