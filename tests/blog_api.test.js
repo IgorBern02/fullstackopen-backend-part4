@@ -51,6 +51,28 @@ test("unique identifier property of the blog posts is named id", async () => {
   });
 });
 
+test("a valid blog can be added", async () => {
+  const newBlog = {
+    title: "Test Blog",
+    author: "Igor",
+    url: "https://example.com",
+    likes: 0,
+  };
+
+  await api
+    .post("/api/blogs")
+    .send(newBlog)
+    .expect(201)
+    .expect("Content-Type", /application\/json/);
+
+  const response = await api.get("/api/blogs");
+
+  const contents = response.body.map((r) => r.title);
+
+  expect(response.body).toHaveLength(helper.initialBlogs.length + 1);
+  expect(contents).toContain("Test Blog");
+});
+
 afterAll(async () => {
   await mongoose.connection.close();
 });
