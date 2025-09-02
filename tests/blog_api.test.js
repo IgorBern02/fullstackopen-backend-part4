@@ -3,6 +3,7 @@ const mongoose = require("mongoose");
 const supertest = require("supertest");
 const app = require("../app");
 const Blog = require("../models/blog");
+const helper = require("./test_helper");
 
 const api = supertest(app);
 
@@ -20,24 +21,9 @@ beforeAll(async () => {
   }
 });
 
-const initialBlogs = [
-  {
-    title: "Blog 1",
-    author: "Igor",
-    url: "http://blog1.com",
-    likes: 5,
-  },
-  {
-    title: "Blog 2",
-    author: "Bern",
-    url: "http://blog2.com",
-    likes: 10,
-  },
-];
-
 beforeEach(async () => {
   await Blog.deleteMany({});
-  await Blog.insertMany(initialBlogs);
+  await Blog.insertMany(helper.initialBlogs);
 });
 
 test("blogs são retornados como JSON e na quantidade correta", async () => {
@@ -46,7 +32,23 @@ test("blogs são retornados como JSON e na quantidade correta", async () => {
     .expect(200)
     .expect("Content-Type", /application\/json/);
 
-  expect(response.body).toHaveLength(initialBlogs.length);
+  expect(response.body).toHaveLength(helper.initialBlogs.length);
+});
+
+test("all notes are returned", async () => {
+  const response = await api.get("/api/blogs");
+
+  expect(response.body).toHaveLength(helper.initialBlogs.length);
+});
+
+test("unique identifier property of the blog posts is named id", async () => {
+  const response = await api.get("/api/blogs");
+  const blogs = response.body;
+
+  blogs.forEach((blog) => {
+    expect(blog.id).toBeDefined();
+    expect(blog._id).toBeUndefined();
+  });
 });
 
 afterAll(async () => {
