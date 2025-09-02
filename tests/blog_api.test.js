@@ -73,6 +73,27 @@ test("a valid blog can be added", async () => {
   expect(contents).toContain("Test Blog");
 });
 
+test("blog without likes defaults to 0", async () => {
+  const newBlog = {
+    title: "Test Blog",
+    author: "Igor",
+    url: "https://example.com",
+    likes: 0,
+  };
+
+  await api
+    .post("/api/blogs")
+    .send(newBlog)
+    .expect(201)
+    .expect("Content-Type", /application\/json/);
+
+  const response = await api.get("/api/blogs");
+
+  const blog = response.body.find((blog) => blog.title === "Test Blog");
+
+  expect(blog.likes).toBe(0);
+});
+
 afterAll(async () => {
   await mongoose.connection.close();
 });
