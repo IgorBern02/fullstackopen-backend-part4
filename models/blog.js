@@ -9,4 +9,4 @@ const blogSchema = new mongoose.Schema({
 
 const Blog = mongoose.model("Blog", blogSchema);
 
-exports = Blog;
+module.exports = Blog;
