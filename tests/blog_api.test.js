@@ -94,6 +94,46 @@ test("blog without likes defaults to 0", async () => {
   expect(blog.likes).toBe(0);
 });
 
+test("blog without title is not added", async () => {
+  const newBlog = {
+    author: "Igor",
+    url: "https://example.com",
+    likes: 0,
+  };
+
+  await api
+    .post("/api/blogs")
+    .send(newBlog)
+    .expect(400)
+    .expect("Content-Type", /application\/json/);
+
+  const response = await api.get("/api/blogs");
+
+  const contents = response.body.map((r) => r.title);
+
+  expect(contents).not.toContain("Test Blog");
+});
+
+test("blog without url is not added", async () => {
+  const newBlog = {
+    title: "Test Blog without url",
+    author: "Igor",
+    likes: 0,
+  };
+
+  await api
+    .post("/api/blogs")
+    .send(newBlog)
+    .expect(400)
+    .expect("Content-Type", /application\/json/);
+
+  const response = await api.get("/api/blogs");
+
+  const contents = response.body.map((r) => r.title);
+
+  expect(contents).not.toContain("Test Blog without url");
+});
+
 afterAll(async () => {
   await mongoose.connection.close();
 });
