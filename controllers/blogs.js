@@ -33,15 +33,27 @@ blogsRouter.post("/", async (request, response) => {
   response.status(201).json(savedBlog);
 });
 
-// blogsRouter.delete("/:id", (request, response) => {
-//   Blog.findByIdAndRemove(request.params.id)
-//     .then(() => {
-//       response.status(204).end();
-//     })
-//     .catch((error) => {
-//       response.status(400).send({ error: "malformatted id" });
-//     });
-// });
+blogsRouter.put("/:id", async (request, response) => {
+  const { likes } = request.body;
+
+  try {
+    const updatedBlog = await Blog.findByIdAndUpdate(
+      request.params.id,
+      { likes }, // só atualiza os likes
+      { new: true, runValidators: true, context: "query" }
+    );
+
+    if (updatedBlog) {
+      response.json(updatedBlog.toJSON());
+    } else {
+      response.status(404).end();
+    }
+  } catch (error) {
+    console.error("Erro ao atualizar blog:", error.message);
+    response.status(400).json({ error: "malformatted id" });
+  }
+});
+
 blogsRouter.delete("/:id", async (request, response) => {
   try {
     console.log("Tentando deletar ID:", request.params.id);
@@ -59,8 +71,4 @@ blogsRouter.delete("/:id", async (request, response) => {
   }
 });
 
-// blogsRouter.delete('/:id', async (request, response) => {
-//   await Blog.findByIdAndRemove(request.params.id)
-//   response.status(204).end()
-// })
 module.exports = blogsRouter;

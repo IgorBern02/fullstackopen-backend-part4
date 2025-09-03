@@ -152,6 +152,30 @@ describe("deletion of a blog", () => {
   });
 });
 
+describe("updating a blog", () => {
+  test("succeeds in updating the likes of a blog", async () => {
+    const blogsAtStart = await helper.blogsInDb();
+    const blogToUpdate = blogsAtStart[0];
+
+    const updatedBlogData = {
+      ...blogToUpdate,
+      likes: blogToUpdate.likes + 1, // incrementa os likes
+    };
+
+    const response = await api
+      .put(`/api/blogs/${blogToUpdate.id}`)
+      .send(updatedBlogData)
+      .expect(200)
+      .expect("Content-Type", /application\/json/);
+
+    expect(response.body.likes).toBe(blogToUpdate.likes + 1);
+
+    const blogsAtEnd = await helper.blogsInDb();
+    const updatedBlog = blogsAtEnd.find((b) => b.id === blogToUpdate.id);
+    expect(updatedBlog.likes).toBe(blogToUpdate.likes + 1);
+  });
+});
+
 afterAll(async () => {
   await mongoose.connection.close();
 });
