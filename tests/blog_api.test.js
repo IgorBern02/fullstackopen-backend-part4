@@ -134,6 +134,24 @@ test("blog without url is not added", async () => {
   expect(contents).not.toContain("Test Blog without url");
 });
 
+describe("deletion of a blog", () => {
+  test("succeeds with status code 204 if id is valid", async () => {
+    const blogsAtStart = await helper.blogsInDb();
+    const blogToDelete = blogsAtStart[0];
+
+    await api.delete(`/api/blogs/${blogToDelete.id}`).expect(204);
+
+    const blogsAtEnd = await helper.blogsInDb();
+
+    // confere que a quantidade diminuiu
+    expect(blogsAtEnd).toHaveLength(blogsAtStart.length - 1);
+
+    // confere que o título do blog deletado não está mais na lista
+    const titles = blogsAtEnd.map((b) => b.title);
+    expect(titles).not.toContain(blogToDelete.title);
+  });
+});
+
 afterAll(async () => {
   await mongoose.connection.close();
 });

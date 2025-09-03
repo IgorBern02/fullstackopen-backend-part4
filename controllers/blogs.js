@@ -32,4 +32,35 @@ blogsRouter.post("/", async (request, response) => {
   const savedBlog = await blog.save();
   response.status(201).json(savedBlog);
 });
+
+// blogsRouter.delete("/:id", (request, response) => {
+//   Blog.findByIdAndRemove(request.params.id)
+//     .then(() => {
+//       response.status(204).end();
+//     })
+//     .catch((error) => {
+//       response.status(400).send({ error: "malformatted id" });
+//     });
+// });
+blogsRouter.delete("/:id", async (request, response) => {
+  try {
+    console.log("Tentando deletar ID:", request.params.id);
+
+    const blog = await Blog.findByIdAndDelete(request.params.id); // <-- use findByIdAndDelete
+
+    if (!blog) {
+      return response.status(404).end();
+    }
+
+    response.status(204).end();
+  } catch (error) {
+    console.error("Erro ao deletar:", error.message);
+    response.status(500).json({ error: "Erro interno no servidor" });
+  }
+});
+
+// blogsRouter.delete('/:id', async (request, response) => {
+//   await Blog.findByIdAndRemove(request.params.id)
+//   response.status(204).end()
+// })
 module.exports = blogsRouter;
