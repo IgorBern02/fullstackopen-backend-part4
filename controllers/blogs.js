@@ -7,14 +7,6 @@ blogsRouter.get("/", (request, response) => {
   });
 });
 
-// blogsRouter.post("/", (request, response) => {
-//   const blog = new Blog(request.body);
-
-//   blog.save().then((result) => {
-//     response.status(201).json(result);
-//   });
-// });
-
 blogsRouter.post("/", async (request, response) => {
   const body = request.body;
 
