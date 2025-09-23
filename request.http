@@ -11,16 +11,24 @@ Content-Type: application/json
 ### Listar usuários
 GET http://localhost:3001/api/users
 
+### Deletar usuário
+DELETE http://localhost:3001/api/users/68d2e6989c44222e86e3ff08
+
 ### Criar blog
 POST http://localhost:3001/api/blogs
 Content-Type: application/json
 
 {
-  "title": "Meu terceiro blog",
-  "author": "Maria Silvasaassa",
+  "title": "Meu quarto blog",
+  "author": "Igor Doasdae",
   "url": "http://example.com",
   "likes": 5
 }
 
 ### Listar blogs
 GET http://localhost:3001/api/blogs
+
+### Deletar blog
+DELETE http://localhost:3001/api/blogs/68a7458d0021adc3cce1666b
+
+

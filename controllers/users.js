@@ -1,6 +1,7 @@
 const bcrypt = require("bcryptjs");
 const usersRouter = require("express").Router();
 const User = require("../models/user");
+const user = require("../models/user");
 
 usersRouter.post("/", async (request, response) => {
   const { username, name, password } = request.body;
@@ -36,6 +37,11 @@ usersRouter.get("/", async (request, response) => {
     url: 1,
   });
   response.json(users);
+});
+
+usersRouter.delete("/:id", async (request, response) => {
+  await User.findByIdAndDelete(request.params.id);
+  response.status(204).end();
 });
 
 module.exports = usersRouter;
