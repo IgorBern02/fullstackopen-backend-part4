@@ -3,10 +3,24 @@ POST http://localhost:3001/api/users
 Content-Type: application/json
 
 {
-  "username": "igu",
-  "name": "Igor Doe",
+  "username": "iguorsad",
+  "name": "Igor Doasdae",
   "password": "secret123455"
 }
 
 ### Listar usuários
 GET http://localhost:3001/api/users
+
+### Criar blog
+POST http://localhost:3001/api/blogs
+Content-Type: application/json
+
+{
+  "title": "Meu terceiro blog",
+  "author": "Maria Silvasaassa",
+  "url": "http://example.com",
+  "likes": 5
+}
+
+### Listar blogs
+GET http://localhost:3001/api/blogs
