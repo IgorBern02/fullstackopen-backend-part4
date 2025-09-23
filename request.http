@@ -3,9 +3,9 @@ POST http://localhost:3001/api/users
 Content-Type: application/json
 
 {
-  "username": "iguorsad",
-  "name": "Igor Doasdae",
-  "password": "secret123455"
+  "username": "igao",
+  "name": "Igor Bern",
+  "password": "supersecret"
 }
 
 ### Listar usuários
