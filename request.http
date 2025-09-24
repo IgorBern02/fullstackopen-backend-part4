@@ -17,12 +17,13 @@ DELETE http://localhost:3001/api/users/68d2e6989c44222e86e3ff08
 ### Criar blog
 POST http://localhost:3001/api/blogs
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InNldVVzdWFyaW8iLCJpZCI6IjY4ZDQzYzMxZmY0NmU2ODMyNDIwZDc4ZSIsImlhdCI6MTc1ODc0MDg1OH0.qB3GDv2-A-33Tl3cZz5Q3OrrQb4gRKFJFY0fuCKiFKU
 
 {
-  "title": "Meu quarto blog",
-  "author": "Igor Doasdae",
+  "title": "Meu quinto blog",
+  "author": "Igor Bernardes",
   "url": "http://example.com",
-  "likes": 5
+  "likes": 10
 }
 
 ### Listar blogs
@@ -30,5 +31,14 @@ GET http://localhost:3001/api/blogs
 
 ### Deletar blog
 DELETE http://localhost:3001/api/blogs/68a7458d0021adc3cce1666b
+
+### Login
+POST http://localhost:3001/api/login
+Content-Type: application/json
+
+{
+  "username": "seuUsuario",
+  "password": "suaSenha"
+}
 
 
