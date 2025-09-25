@@ -30,7 +30,7 @@ blogsRouter.post("/", userExtractor, async (request, response) => {
   response.status(201).json(savedBlog);
 });
 
-blogsRouter.delete("/:id", async (request, response) => {
+blogsRouter.delete("/:id", userExtractor, async (request, response) => {
   const blog = await Blog.findById(request.params.id);
   if (!blog) {
     return response.status(404).json({ error: "blog not found" });
@@ -38,7 +38,7 @@ blogsRouter.delete("/:id", async (request, response) => {
 
   const user = request.user;
   if (!user) {
-    return response.status(401).json({ error: "token inválido" });
+    return response.status(401).json({ error: "token invalid" });
   }
 
   if (blog.user.toString() !== request.user.id.toString()) {
