@@ -76,11 +76,11 @@ Aqui estão algumas rotas comuns nessa parte do curso (ajuste conforme seu códi
 
 Método	Rota	Funcionalidade esperada
 
-POST	/api/users	Criar novo usuário (nome, username, password)
-GET	/api/users	Listar todos os usuários (sem expor senhas)
-POST	/api/login	Login de usuário → gera token JWT
-POST	/api/<recursos>	Criar recurso (ex: note, blog) — requer token válido
-GET	/api/<recursos>	Retornar recursos existentes (pode ou não requerer token)
+- POST	/api/users	Criar novo usuário (nome, username, password)
+- GET	/api/users	Listar todos os usuários (sem expor senhas)
+- POST	/api/login	Login de usuário → gera token JWT
+- POST	/api/<recursos>	Criar recurso (ex: note, blog) — requer token válido
+- GET	/api/<recursos>	Retornar recursos existentes (pode ou não requerer token)
 
 Alguns comportamentos esperados:
 
