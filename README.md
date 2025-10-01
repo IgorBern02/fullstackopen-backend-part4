@@ -9,7 +9,7 @@ Este projeto é a continuação da Parte 4 do curso *Full Stack Open*, focado em
 - Adicionar funcionalidade de **login** e **token JWT** (autenticação).  
 - Proteger rotas sensíveis (ex: criação de recursos) para que apenas usuários autenticados possam acessá-las.
 
-Parte 4 do curso aborda esses temas conforme descrito no material oficial: estrutura da aplicação, testes de backend, administração de usuários e autenticação por token. :contentReference[oaicite:0]{index=0}
+Parte 4 do curso aborda esses temas conforme descrito no material oficial: estrutura da aplicação, testes de backend, administração de usuários e autenticação por token. 
 
 ---
 
